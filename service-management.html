@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css"/>
+    <title>Процесс загрузки - Astra Linux</title>
+</head>
+<body>
+    <header>
+        <p class="head-text">Погружение в Astra Linux</p>
+    </header>
+    
+    <div class="modules-container">
+        <div class="container">
+            <!-- Модуль 1 -->
+            <div class="dropdown-container">
+                <div class="dropdown">
+                    <span onclick="toggleDropdown(this)">Модуль 1</span>
+                    <div class="dropdown-content">
+                        <a href="ААС.html">Основная информация</a>
+                        <a href="dist.html">Дистрибутив</a>
+                        <a href="defur.html">Защита</a>
+                    </div>
+                </div> 
+            </div>
+            <!-- Модуль 3 -->
+            <div class="dropdown-container">
+                <div class="dropdown">
+                    <span onclick="toggleDropdown(this)">Модуль 3</span>
+                    <div class="dropdown-content">
+                        <a href="boot-process.html">Процесс загрузки</a>
+                        <a href="grub-systemd.html">GRUB2 и Systemd</a>
+                        <a href="service-management.html">Управление службами</a>
+                    </div>
+                </div>
+            </div>
+    </div>
+    <main>
+        <h1>Управление службами в Astra Linux</h1>
+
+        <div class="content-block">
+            <h2>Графическая утилита «Инициализация системы»</h2>
+            <p>Для управления службами (юнитами) в Astra Linux предусмотрена графическая утилита <strong>«Инициализация системы»</strong>.</p>
+            
+            <h3>Как запустить:</h3>
+            <p>Меню «Пуск» → «Параметры» → «Система» → «Инициализация системы»</p>
+            <img src="Images/2025-11-24_11-48.png">
+            <h3>Основные возможности утилиты:</h3>
+            <ul>
+                <li>Просмотр списка системных и пользовательских юнитов</li>
+                <li>Запуск, остановка, перезапуск служб</li>
+                <li>Включение, отключение и маскировка юнитов</li>
+                <li>Просмотр и редактирование конфигурационных файлов (unit-файлов)</li>
+                <li>Управление сеансами пользователей</li>
+                <li>Настройка таймеров</li>
+            </ul>
+            <img src="Images/2025-11-24_11-49.png">
+        </div>
+
+        <div class="content-block">
+            <h2>Основные операции с юнитами</h2>
+
+            <h3>Включение и выключение юнита</h3>
+            <p><strong>Чтобы включить юнит:</strong></p>
+            <ul>
+                <li>Выберите нужный юнит в списке</li>
+                <li>В строке меню выберите «Юнит → Включить юнит»</li>
+                <li>Или вызовите контекстное меню юнита и выберите «Включить юнит»</li>
+            </ul>
+
+            <p><strong>Чтобы выключить юнит:</strong></p>
+            <ul>
+                <li>Выберите юнит и в строке меню выберите «Юнит → Отключить юнит»</li>
+                <li>Или используйте контекстное меню юнита</li>
+            </ul>
+
+            <h3>Маскировка юнита</h3>
+            <p><strong>Маскировка</strong> — это полное исключение возможности запуска юнита, даже вручную. Используется для отключения проблемных или ненужных служб.</p>
+            
+            <p><strong>Чтобы замаскировать юнит:</strong></p>
+            <ul>
+                <li>Выберите нужный юнит в списке</li>
+                <li>В строке меню выберите «Юнит → Маскировать юнит»</li>
+                <li>Или вызовите контекстное меню юнита и выберите «Маскировать юнит»</li>
+            </ul>
+
+            <div class="warning">
+                <p><strong>Внимание:</strong> Будьте осторожны при маскировке системных служб, это может привести к неработоспособности системы.</p>
+            </div>
+        </div>
+
+        <div class="content-block">
+            <h2>Настройка загрузчика GRUB2</h2>
+            <p>Настройка GRUB2 в Astra Linux производится с помощью графического инструмента <strong>«Загрузчик GRUB2»</strong>.</p>
+
+            <h3>Как запустить:</h3>
+            <p>Меню «Пуск» → «Параметры» → «Загрузчик GRUB2»</p>
+            <img src="Images/2025-11-24_11-50.png">
+            <h3>Основные настраиваемые параметры:</h3>
+            
+            <h4>Вкладка «Основное»:</h4>
+            <ul>
+                <li>Запись по умолчанию для загрузки</li>
+                <li>Автоматическая загрузка с таймаутом</li>
+                <li>Скрытие меню загрузки</li>
+                <li>Генерация записей для восстановления</li>
+                <li>Проверка наличия других операционных систем</li>
+            </ul>
+
+            <h4>Вкладка «Внешний вид»:</h4>
+            <ul>
+                <li>Настройка темы оформления меню</li>
+                <li>Выбор разрешения экрана</li>
+                <li>Настройка шрифтов и цветов</li>
+            </ul>
+            <img src="Images/2025-11-24_11-51.png">
+            <h4>Вкладка «Дополнительно»:</h4>
+            <ul>
+                <li>Параметры, передаваемые ядру Linux</li>
+                <li>Настройка терминала</li>
+                <li>Установка/восстановление загрузчика на раздел</li>
+                <li>Настройка последовательного порта</li>
+            </ul>
+            <img src="Images/2025-11-24_11-51_1.png">
+            <div class="note">
+                <p><strong>Важно:</strong> Все настройки сохраняются в файл <code>/boot/grub/grub.cfg</code>. Не рекомендуется редактировать этот файл вручную, так как он перезаписывается при внесении изменений через графические инструменты.</p>
+            </div>
+        </div>
+
+        <div class="content-block">
+            <h2>Полезные параметры ядра</h2>
+            <p>Некоторые полезные параметры, которые можно передать ядру при загрузке:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Параметр</th>
+                        <th>Назначение</th>
+                    </tr>
+                </thead>
+                <tr>
+                    <td><code>single</code> или <code>S</code></td>
+                    <td>Загрузка в однопользовательском режиме (режиме восстановления)</td>
+                </tr>
+                <tr>
+                    <td><code>root=/dev/sdXY</code></td>
+                    <td>Указание корневого раздела вручную</td>
+                </tr>
+                <tr>
+                    <td><code>quiet splash</code></td>
+                    <td>Отключение лишних сообщений и включение заставки</td>
+                </tr>
+                <tr>
+                    <td><code>3</code></td>
+                    <td>Загрузка в многопользовательском режиме без GUI</td>
+                </tr>
+                <tr>
+                    <td><code>5</code></td>
+                    <td>Загрузка в графическом режиме (по умолчанию)</td>
+                </tr>
+                <tr>
+                    <td><code>init=/bin/bash</code></td>
+                    <td>Запуск оболочки bash вместо systemd (для критического восстановления)</td>
+                </tr>
+            </table>
+        </div>
+
+        <script>
+            function toggleDropdown(element) {
+                const dropdownContent = element.nextElementSibling;
+                dropdownContent.classList.toggle("show");
+            }
+            
+            window.onclick = function(event) {
+                if (!event.target.matches('.dropdown span') && !event.target.closest('.dropdown-content')) {
+                    let dropdownContents = document.querySelectorAll(".dropdown-content.show");
+                    dropdownContents.forEach(content => content.classList.remove("show"));
+                }
+            }
+        </script>
+    </main>
+</body>
+</html>

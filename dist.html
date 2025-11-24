@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css"/>
+    <title>Процесс загрузки - Astra Linux</title>
+</head>
+<body>
+    <header>
+        <p class="head-text">Погружение в Astra Linux</p>
+    </header>
+    
+    <div class="modules-container">
+        <div class="container">
+            <!-- Модуль 1 -->
+            <div class="dropdown-container">
+                <div class="dropdown">
+                    <span onclick="toggleDropdown(this)">Модуль 1</span>
+                    <div class="dropdown-content">
+                        <a href="ААС.html">Основная информация</a>
+                        <a href="dist.html">Дистрибутив</a>
+                        <a href="defur.html">Защита</a>
+                    </div>
+                </div> 
+            </div>
+            <!-- Модуль 3 -->
+            <div class="dropdown-container">
+                <div class="dropdown">
+                    <span onclick="toggleDropdown(this)">Модуль 3</span>
+                    <div class="dropdown-content">
+                        <a href="boot-process.html">Процесс загрузки</a>
+                        <a href="grub-systemd.html">GRUB2 и Systemd</a>
+                        <a href="service-management.html">Управление службами</a>
+                    </div>
+                </div>
+            </div>
+    </div>
+    <main>
+        <h1>Дистрибутивы Astra Linux</h1>
+        <p>Дистрибутив Linux — это комплект взаимосогласованного программного обеспечения, включающий ОС на базе ядра Linux, системное программное обеспечение и приложения, а также систему управления программным обеспечением. Дистрибутивы Linux размещаются в специальном хранилище — репозитории, которое может быть локальным или сетевым.</p>
+        <p>Дистрибутивы семейства Astra Linux являются официальными производными дистрибутива Debian и могут иметь несколько вариантов исполнения, отличающихся назначением, версией репозитория и целевой архитектурой.
+            Операционная система общего назначения Astra Linux Common Edition представляет собой несертифицированный, свободно распространяемый дистрибутив, не предназначенный для коммерческого использования.</p>
+        <p>Astra Linux Special Edition — это сертифицированная ОС со встроенными средствами защиты информации (СЗИ) для стабильной и безопасной работы ИТ-инфраструктур любого масштаба и обработки информации различной степени конфиденциальности.</p>
+        <p>Каждый вариант исполнения имеет номер, состоящий из двух или трёх чисел:</p>
+        <ol>
+            <li>Код дистрибутива.</li>
+            <li>Номер очередного обновления.</li>
+            <li>Номер оперативного обновления (опционально).</li>
+        </ol>
+        <img src="Images/numdist.png">
+        <p>Код дистрибутива отражает, как правило, процессорную архитектуру. Исключение составляет цифра 2, которая закреплена за Astra Linux Common Edition (архитектура x86-64). Кроме того, цифра 7 закреплена за дистрибутивом для Республики Беларусь.</p>
+        <table>
+            <thead>
+            <tr>
+                <th>Код дистрибутива</th>
+                <th>Процессорная архитектура</th>
+            </tr>
+            </thead>
+            <tr>
+                <td>1</td>
+                <td>x86-64</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>x86-64</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>IBM System Z</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>ARM</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>MIPS</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>x86-64</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>Эльбрус e2k</td>
+            </tr>
+        </table>
+        <script>
+            function toggleDropdown(element) {
+                const dropdownContent = element.nextElementSibling;
+                dropdownContent.classList.toggle("show");
+            }
+            
+            // Закрываем меню при клике вне области
+            window.onclick = function(event) {
+                if (!event.target.matches('.dropdown span') && !event.target.closest('.dropdown-content')) {
+                    let dropdownContents = document.querySelectorAll(".dropdown-content.show");
+                    dropdownContents.forEach(content => content.classList.remove("show"));
+                }
+            }
+        </script>
+    </main>
+</body>
+</html>

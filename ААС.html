@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css"/>
+    <title>Процесс загрузки - Astra Linux</title>
+</head>
+<body>
+    <header>
+        <p class="head-text">Погружение в Astra Linux</p>
+    </header>
+    
+    <div class="modules-container">
+        <div class="container">
+            <!-- Модуль 1 -->
+            <div class="dropdown-container">
+                <div class="dropdown">
+                    <span onclick="toggleDropdown(this)">Модуль 1</span>
+                    <div class="dropdown-content">
+                        <a href="ААС.html">Основная информация</a>
+                        <a href="dist.html">Дистрибутив</a>
+                        <a href="defur.html">Защита</a>
+                    </div>
+                </div> 
+            </div>
+            <!-- Модуль 3 -->
+            <div class="dropdown-container">
+                <div class="dropdown">
+                    <span onclick="toggleDropdown(this)">Модуль 3</span>
+                    <div class="dropdown-content">
+                        <a href="boot-process.html">Процесс загрузки</a>
+                        <a href="grub-systemd.html">GRUB2 и Systemd</a>
+                        <a href="service-management.html">Управление службами</a>
+                    </div>
+                </div>
+            </div>
+    </div>
+    <main>
+        <h2>Добро пожаловать!</h2>
+        <p>Это поверхностный справочный центр о операционной системе Astra Linux. За более подробной информацией вам сюда: https://wiki.astralinux.ru/</p>
+        <h1>Основная  информация</h1>
+        <p>Astra Linux («Астра Линукс») — российская операционная система на базе ядра Linux, разработанная для обеспечения высокого уровня безопасности и защиты данных. Основана на Debian, поддерживает тысячи .deb-пакетов. Работает с российскими процессорами («Эльбрус», «Байкал») и зарубежным оборудованием (Intel, AMD).</p>
+        <p>Разработка Astra Linux началась в конце 2000-х годов, когда стало очевидно, что зависимость российских государственных структур и предприятий оборонно-промышленного комплекса от зарубежных операционных систем создаёт риски для национальной безопасности. Инициатором создания отечественной защищённой ОС выступила компания «РусБИТех» (ранее известная как «Астра») при участии Министерства обороны РФ.</p>
+        <p>В конце 2009 года впервые появилась свободно распространяемая версия ОС общего назначения Astra Linux Сommon Edition (релиз «Орёл»), репозиторий которой размещен в открытом доступе международной некоммерческой организации The Linux Foundation.
+            28 октября 2011 года вышел в свет релиз «Смоленск» Astra Linux Special Edition 1.2, а в 2013 году Astra Linux была принята на снабжение Минобороны России.</p>
+        <h1>Версии Astra Linux</h1>
+        <table>
+            <thead>
+            <tr>
+                <th>Версия</th>
+                <th>Дата выпуска</th>
+                <th>Версия ядра Linux</th>
+            </tr>
+            </thead>
+            <tr>
+                <td>1.2</td>
+                <td>28 октября 2011 года</td>
+                <td>2.6.34</td>
+            </tr>
+            <tr>
+                <td>1.3</td>
+                <td>26 апреля 2013 года</td>
+                <td>3.2.0</td>
+            </tr>
+            <tr>
+                <td>1.4</td>
+                <td>19 декабря 2014 года</td>
+                <td>3.16.0</td>
+            </tr>
+            <tr>
+                <td>1.5</td>
+                <td>8 апреля 2016 года</td>
+                <td>4.2.0</td>
+            </tr>
+            <tr>
+                <td>1.6</td>
+                <td>26 сентября 2018 года</td>
+                <td>4.15.3-1</td>
+            </tr>
+            <tr>
+                <td>1.7</td>
+                <td>22 октября 2021 года</td>
+                <td>5.4 LTS</td>
+            </tr>
+            <tr>
+                <td>1.8</td>
+                <td>1 августа 2024 года</td>
+                <td>6.1 и 6.6</td>
+            </tr>
+        </table>
+        <script>
+            function toggleDropdown(element) {
+                const dropdownContent = element.nextElementSibling;
+                dropdownContent.classList.toggle("show");
+            }
+            
+            // Закрываем меню при клике вне области
+            window.onclick = function(event) {
+                if (!event.target.matches('.dropdown span') && !event.target.closest('.dropdown-content')) {
+                    let dropdownContents = document.querySelectorAll(".dropdown-content.show");
+                    dropdownContents.forEach(content => content.classList.remove("show"));
+                }
+            }
+        </script>
+    </main>
+</body>
+</html>
+        

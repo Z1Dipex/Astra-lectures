@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css"/>
+    <title>Процесс загрузки - Astra Linux</title>
+</head>
+<body>
+    <header>
+        <p class="head-text">Погружение в Astra Linux</p>
+    </header>
+    
+    <div class="modules-container">
+        <div class="container">
+            <!-- Модуль 1 -->
+            <div class="dropdown-container">
+                <div class="dropdown">
+                    <span onclick="toggleDropdown(this)">Модуль 1</span>
+                    <div class="dropdown-content">
+                        <a href="ААС.html">Основная информация</a>
+                        <a href="dist.html">Дистрибутив</a>
+                        <a href="defur.html">Защита</a>
+                    </div>
+                </div> 
+            </div>
+            <!-- Модуль 3 -->
+            <div class="dropdown-container">
+                <div class="dropdown">
+                    <span onclick="toggleDropdown(this)">Модуль 3</span>
+                    <div class="dropdown-content">
+                        <a href="boot-process.html">Процесс загрузки</a>
+                        <a href="grub-systemd.html">GRUB2 и Systemd</a>
+                        <a href="service-management.html">Управление службами</a>
+                    </div>
+                </div>
+            </div>
+    </div>
+    <main>
+        <h1>GRUB2 и Systemd</h1>
+
+        <div class="content-block">
+            <h2>Загрузчик GRUB2</h2>
+            <p>GRUB2 (GRand Unified Bootloader) — это мощный и многофункциональный загрузчик, используемый в современных системах Linux, включая Astra Linux.</p>
+            
+            <h3>Основные возможности GRUB2:</h3>
+            <ul>
+                <li>Вывод меню загрузки с возможностью его разового редактирования</li>
+                <li>Обеспечение загрузки нескольких операционных систем</li>
+                <li>Модульная структура, позволяющая загружать драйверы для распознавания файловых систем</li>
+                <li>Загрузка ядра Linux и образа initramfs в память</li>
+                <li>Поддержка различных файловых систем и протоколов сети</li>
+            </ul>
+
+            <h3>Разовое редактирование параметров загрузки:</h3>
+            <ol>
+                <li>В меню GRUB2 выберите нужный пункт и нажмите клавишу <kbd>e</kbd></li>
+                <li>Введите имя администратора системы и пароль, установленный на GRUB</li>
+                <li>Внесите необходимые изменения в параметры загрузки</li>
+                <li>Для загрузки с измененными параметрами нажмите <kbd>F10</kbd></li>
+                <li>Для возврата к меню без сохранения изменений нажмите <kbd>Esc</kbd></li>
+            </ol>
+            <div class="note">
+                <p><strong>Важно:</strong> Внесенные изменения будут применены только для текущей сессии загрузки.</p>
+            </div>
+        </div>
+
+        <div class="content-block">
+            <h2>Systemd — система инициализации</h2>
+            <p>Systemd — это комплекс программ, который является "корневым" родителем всех процессов в пользовательском пространстве. Это основная система инициализации в Astra Linux.</p>
+
+            <h3>Основные компоненты и службы systemd:</h3>
+            <ul>
+                <li><strong>systemd</strong> — основная служба, управляющая процессами и юнитами</li>
+                <li><strong>systemd-journald</strong> — служба регистрации событий (журналирования)</li>
+                <li><strong>systemd-networkd</strong> — служба управления сетевыми соединениями</li>
+                <li><strong>systemd-logind</strong> — служба, управляющая входами пользователей и сеансами</li>
+                <li><strong>systemd-udevd</strong> — служба управления событиями устройств (создает файлы в /dev)</li>
+            </ul>
+
+            <h3>Юниты (Units)</h3>
+            <p>Юниты — это основные единицы управления в systemd. Они бывают разных типов:</p>
+            <ul>
+                <li><strong>.service</strong> — службы (демоны)</li>
+                <li><strong>.target</strong> — целевые состояния системы</li>
+                <li><strong>.mount</strong> — точки монтирования файловых систем</li>
+                <li><strong>.timer</strong> — таймеры для планирования задач</li>
+                <li><strong>.path</strong> — отслеживание изменений в файловой системе</li>
+            </ul>
+        </div>
+
+        <div class="content-block">
+            <h2>Режим восстановления</h2>
+            <p>В меню загрузки GRUB2 присутствует пункт с пометкой <strong>(recovery mode)</strong>. Этот режим позволяет:</p>
+            <img src="Images/2025-11-24_11-46.png">
+            <ul>
+                <li>Запустить операционную систему без графического интерфейса</li>
+                <li>Выполнить диагностику и восстановление системы после сбоев</li>
+                <li>Произвести настройку системы на низком уровне</li>
+                <li>Сбросить пароль администратора</li>
+            </ul>
+            <img src="Images/2025-11-24_11-53.png">
+        </div>
+
+        <script>
+            function toggleDropdown(element) {
+                const dropdownContent = element.nextElementSibling;
+                dropdownContent.classList.toggle("show");
+            }
+            
+            window.onclick = function(event) {
+                if (!event.target.matches('.dropdown span') && !event.target.closest('.dropdown-content')) {
+                    let dropdownContents = document.querySelectorAll(".dropdown-content.show");
+                    dropdownContents.forEach(content => content.classList.remove("show"));
+                }
+            }
+        </script>
+    </main>
+</body>
+</html>

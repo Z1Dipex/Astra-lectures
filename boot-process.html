@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css"/>
+    <title>Процесс загрузки - Astra Linux</title>
+</head>
+<body>
+    <header>
+        <p class="head-text">Погружение в Astra Linux</p>
+    </header>
+    
+    <div class="modules-container">
+        <div class="container">
+            <!-- Модуль 1 -->
+            <div class="dropdown-container">
+                <div class="dropdown">
+                    <span onclick="toggleDropdown(this)">Модуль 1</span>
+                    <div class="dropdown-content">
+                        <a href="ААС.html">Основная информация</a>
+                        <a href="dist.html">Дистрибутив</a>
+                        <a href="defur.html">Защита</a>
+                    </div>
+                </div> 
+            </div>
+            <!-- Модуль 3 -->
+            <div class="dropdown-container">
+                <div class="dropdown">
+                    <span onclick="toggleDropdown(this)">Модуль 3</span>
+                    <div class="dropdown-content">
+                        <a href="boot-process.html">Процесс загрузки</a>
+                        <a href="grub-systemd.html">GRUB2 и Systemd</a>
+                        <a href="service-management.html">Управление службами</a>
+                    </div>
+                </div>
+            </div>
+    </div>
+    <main>
+        <h1>Процесс загрузки ОС Astra Linux</h1>
+        
+        <p>Процесс загрузки Astra Linux состоит из нескольких последовательных этапов, каждый из которых выполняет определенную задачу по подготовке системы к работе.</p>
+
+        <h2>Основные этапы загрузки</h2>
+
+        <div class="content-block">
+            <h3>1. BIOS/UEFI</h3>
+            <p>При включении компьютера процессор начинает выполнять код <strong>BIOS</strong> (в устаревших системах) или <strong>UEFI</strong> (в современных системах). Эта микропрограмма производит инициализацию оборудования и выполняет самотестирование (POST). После успешной проверки оборудования BIOS/UEFI ищет загрузочное устройство и загружает в оперативную память программу-загрузчик.</p>
+        </div>
+
+        <div class="content-block">
+            <h3>2. Загрузчик GRUB2</h3>
+            <img src="Images/2025-11-24_11-46.png">
+            <p>Загрузчик загружается из записи <strong>MBR</strong> (для BIOS) или с <strong>EFI-раздела</strong> (для UEFI). В Astra Linux используется загрузчик <strong>GRUB2</strong> (GRand Unified Bootloader), который:</p>
+            <ul>
+                <li>Отображает меню выбора операционных систем</li>
+                <li>Загружает в память ядро Linux и образ initramfs</li>
+                <li>Передает управление загруженному ядру</li>
+            </ul>
+            <img src="Images/2025-11-24_12-07.png">
+        </div>
+
+        <div class="content-block">
+            <h3>3. Ядро Linux</h3>
+            <p>После получения управления ядро Linux выполняет:</p>
+            <ul>
+                <li>Инициализацию ключевых функций (системные вызовы, планировщик задач)</li>
+                <li>Монтирование образа initramfs в корневой раздел</li>
+                <li>Запуск процесса init</li>
+            </ul>
+        </div>
+
+        <div class="content-block">
+            <h3>4. Initramfs</h3>
+            <p><strong>Initramfs</strong> (Initial RAM File System) — это образ диска, загружаемый в оперативную память. Его основная задача — обеспечить загрузку драйверов (модулей ядра) устройств, которые необходимы для монтирования основного системного раздела. Это особенно важно, когда корневая файловая система находится на устройствах, требующих специальных драйверов (RAID, LVM, сетевые хранилища).</p>
+        </div>
+
+        <div class="content-block">
+            <h3>5. Systemd</h3>
+            <p>После загрузки необходимых драйверов монтируется системный раздел, и процесс init замещается службой <strong>systemd</strong>. Systemd выполняет:</p>
+            <ul>
+                <li>Запуск всех системных служб</li>
+                <li>Активацию виртуальных терминалов</li>
+                <li>Запуск графической подсистемы</li>
+                <li>Отображение экрана авторизации</li>
+            </ul>
+        </div>
+
+        <div class="note">
+            <p><strong>Примечание:</strong> Более наглядно процесс загрузки показан на схеме в лекционных материалах.</p>
+        </div>
+
+        <h2>Схематическое представление процесса загрузки</h2>
+        <p>Визуально процесс загрузки можно представить как последовательность этапов:</p>
+        <div style="text-align: center; margin: 20px 0;">
+            <strong>BIOS/UEFI → GRUB2 → Ядро Linux → Initramfs → Systemd → Графический интерфейс</strong>
+        </div>
+
+        <script>
+            function toggleDropdown(element) {
+                const dropdownContent = element.nextElementSibling;
+                dropdownContent.classList.toggle("show");
+            }
+            
+            window.onclick = function(event) {
+                if (!event.target.matches('.dropdown span') && !event.target.closest('.dropdown-content')) {
+                    let dropdownContents = document.querySelectorAll(".dropdown-content.show");
+                    dropdownContents.forEach(content => content.classList.remove("show"));
+                }
+            }
+        </script>
+    </main>
+</body>
+</html>
